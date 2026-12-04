@@ -35,6 +35,19 @@
           indent_size = "unset";
           trim_trailing_whitespace = "unset";
         };
+        # The hand-written file's two prefixes and its npm entry, now kit options.
+        dependabot = {
+          githubActions.settings.commit-message.prefix = "ci(deps)";
+          updates = [
+            {
+              package-ecosystem = "npm";
+              directory = "/";
+              schedule.interval = "weekly";
+              commit-message.prefix = "chore(deps)";
+              groups.npm.patterns = [ "*" ];
+            }
+          ];
+        };
       };
 
       perSystem =
