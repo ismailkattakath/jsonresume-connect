@@ -21,7 +21,7 @@ jobs:
     # Release PRs are merged by hand, never armed: merging one cuts an immutable tag,
     # a GitHub release and a production deploy.
     if: ${{ !startsWith(github.head_ref, 'release-please--') }}
-    uses: kattakath/.github/.github/workflows/auto-merge.yml@9cee7d2a9ee247ca3ba7d7c860f2e45660045774
+    uses: kattakath/.github/.github/workflows/auto-merge.yml@4cc50a31fb54f0a73da2358e90730d3310450446
     with:
       client-id: ${{ vars.CI_BOT_CLIENT_ID }}
     secrets:
