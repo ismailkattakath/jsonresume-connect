@@ -89,7 +89,7 @@ jobs:
   # generated file (LICENSE, .envrc, devcontainer.json), on both Linux arches. Every event
   # runs it, so gate always expects it.
   flake-check:
-    uses: kattakath/.github/.github/workflows/nix-flake-check.yml@cad98392a903fd89ec732ea116f38ec871e38ac0 # main
+    uses: kattakath/.github/.github/workflows/nix-flake-check.yml@9cee7d2a9ee247ca3ba7d7c860f2e45660045774 # main
 
   gate:
     name: gate
@@ -99,7 +99,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
-      - uses: kattakath/.github/actions/gate@3d5ad5b9e04c853dbb0d82446255c9ef9230332a
+      - uses: kattakath/.github/actions/gate@9cee7d2a9ee247ca3ba7d7c860f2e45660045774
         with:
           needs: ${{ toJSON(needs) }}
           # Keys are job IDs. A deliberate second copy of each leg's if:; if a copy drifts,

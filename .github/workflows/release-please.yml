@@ -51,7 +51,7 @@ jobs:
             exit 1
           fi
       - id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
         with:
           # App token, else a fine-grained PAT; no GITHUB_TOKEN fallback (see .github/RELEASING.md).
           token: ${{ steps.app-token.outputs.token || secrets.RELEASE_PLEASE_TOKEN }} # zizmor: ignore[secrets-outside-env] -- an environment reviewer would gate every push to main
