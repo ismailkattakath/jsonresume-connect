@@ -29,4 +29,4 @@ jobs:
     permissions:
       pull-requests: write # read the PR's live auto-merge / merge-queue state
       issues: write # create the two labels and add/remove them (labels are an issues API)
-    uses: kattakath/.github/.github/workflows/status-labels.yml@3d5ad5b9e04c853dbb0d82446255c9ef9230332a
+    uses: kattakath/.github/.github/workflows/status-labels.yml@9cee7d2a9ee247ca3ba7d7c860f2e45660045774
