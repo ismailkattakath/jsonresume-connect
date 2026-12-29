@@ -54,8 +54,11 @@ gh secret set SCRIPT_ID    --repo "$R" --env production          # paste at the 
 gh variable set DEPLOYMENT_ID --repo "$R" --env production --body "<deployment id>"
 ```
 
-- **Missing secrets skip, not fail.** `deploy.yml` emits a `Deploy skipped` notice and exits
-  green when `CLASPRC_JSON` or `SCRIPT_ID` is absent (forks, fresh clones).
+- **Missing secrets fail, never skip.** `deploy.yml` exits red with a `Deploy not run` error
+  when `CLASPRC_JSON` or `SCRIPT_ID` is absent. Called from `release-please.yml`, the tag and
+  release already exist, so a green skip would hide a release that never reached Apps Script.
+  A fork without the secrets never gets that far: `release-please.yml` already fails without
+  the App or `RELEASE_PLEASE_TOKEN`.
 - **`CLASPRC_JSON` must be v3 format.** clasp v3 stores named credentials; v2 files are a
   different shape (`src/auth/file_credential_store.ts`). Log in with the same pinned version:
   `npx @google/clasp@3.4.1 login`. Rejected alternative: `--adc` with a service account — Apps

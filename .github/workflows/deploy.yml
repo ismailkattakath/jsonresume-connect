@@ -45,40 +45,38 @@ jobs:
       # Pinned exactly; v3 reads ~/.clasprc.json (google/clasp src/auth/auth.ts).
       CLASP: '@google/clasp@3.4.1'
     steps:
-      - name: Skip when credentials are absent
+      # Fail, never skip green: from release-please.yml a release already exists, so a silent
+      # skip would leave a tag and a GitHub release that never reached Apps Script.
+      - name: Require clasp credentials
         if: env.HAS_CLASP != 'true'
-        run: echo "::notice title=Deploy skipped::CLASPRC_JSON or SCRIPT_ID is not set for this repo/environment; nothing deployed."
+        run: |
+          echo "::error title=Deploy not run::CLASPRC_JSON or SCRIPT_ID is not set in the production environment; $TAG was released but not deployed (see .github/RELEASING.md)."
+          exit 1
 
       - name: Validate tag
-        if: env.HAS_CLASP == 'true'
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::tag '$TAG' is not vX.Y.Z"; exit 1; }
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: env.HAS_CLASP == 'true'
         with:
           ref: refs/tags/${{ inputs.tag }}
           fetch-depth: 0
           persist-credentials: false
 
       - name: Tag must point at a commit on main
-        if: env.HAS_CLASP == 'true'
         run: |
           git merge-base --is-ancestor "$(git rev-list -n1 "refs/tags/$TAG")" origin/main \
             || { echo "::error::$TAG is not on main; refusing to deploy"; exit 1; }
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: env.HAS_CLASP == 'true'
         with:
           node-version-file: .nvmrc
 
       - name: Require urlFetchWhitelist
-        if: env.HAS_CLASP == 'true'
         # A versioned deployment enforces the URL allowlist (docs/how-to/deploy.md).
         run: jq -e '(.urlFetchWhitelist | length) > 0' src/appsscript.json > /dev/null || { echo "::error::src/appsscript.json has no urlFetchWhitelist; a versioned deployment would block UrlFetchApp"; exit 1; }
 
       - name: Write clasp credentials and project file
-        if: env.HAS_CLASP == 'true'
         env:
           CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
           SCRIPT_ID: ${{ secrets.SCRIPT_ID }}
@@ -89,13 +87,11 @@ jobs:
           jq --arg id "$SCRIPT_ID" '.scriptId = $id' .clasp.json.example > .clasp.json
 
       - name: clasp push
-        if: env.HAS_CLASP == 'true'
         # --force: without it a changed manifest makes a non-interactive push abort
         # (google/clasp src/commands/push.ts, confirmManifestUpdate returns false).
         run: npx --yes "$CLASP" push --force
 
       - name: clasp create-deployment
-        if: env.HAS_CLASP == 'true'
         env:
           # Repo/environment variable, not a secret. Set it to keep ONE deployment ID across
           # releases (the installed add-on is bound to it). Empty = create a new deployment.
