@@ -1,15 +1,13 @@
 # jsonresume-connect on the fleet's shared repo shape (github:ismailkattakath/repo-kit).
 #
-#   nix develop           → Node.js 24 (.nvmrc) + git; then npm ci / npm test as in CONTRIBUTING.md
+#   nix develop           → Node.js at .nvmrc's major + git; then npm ci / npm test as in CONTRIBUTING.md
 #   nix fmt               → treefmt (nixfmt) over this flake; Prettier still owns the JS/JSON
 #   nix flake check       → treefmt + toolchain-complete + the generated-file drift checks
 #                           + repo-shape (CLAUDE.md, attribution, shared CI jobs, pins)
-#   nix run .#write-files → regenerate LICENSE, .envrc, .gitignore, .claude/settings.json,
-#                           .github/dependabot.yml and devcontainer.json
+#   nix run .#write-files → regenerate LICENSE, .envrc, .editorconfig, .gitignore,
+#                           .claude/settings.json, .github/dependabot.yml, devcontainer.json
 #
-# A lean flake on purpose: its only job is the generated files. `.editorconfig` stays the
-# repo's own: its [{LICENSE,LICENSES/*}] section keeps the verbatim licence texts from being
-# reformatted, which the kit's baseline does not carry.
+# A lean flake on purpose: its only job is the generated files and the dev shell.
 {
   description = "jsonresume-connect — a Google Workspace Studio step that renders a JSON Resume into a Google Doc";
 
@@ -69,11 +67,12 @@
       };
 
       perSystem =
-        { pkgs, ... }:
+        { lib, pkgs, ... }:
         {
           repoKit = {
             devPackages = [
-              pkgs.nodejs_24
+              # .nvmrc is the one source of the Node major (CI's setup-node reads it too).
+              pkgs."nodejs_${lib.fileContents ./.nvmrc}"
               pkgs.git
             ];
             requiredBins = [
