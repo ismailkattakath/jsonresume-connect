@@ -7,7 +7,7 @@ npm run lint           # ESLint, Google style
 npm run format:check   # Prettier, Google settings (npm run format to fix)
 ```
 
-Node 24 (`.nvmrc`). Without a global Node: `nix develop` (the flake reads `.nvmrc`).
+Node at the major `.nvmrc` names. Without a global Node: `nix develop` (the flake reads `.nvmrc`).
 
 | Suite | Checks |
 |---|---|
