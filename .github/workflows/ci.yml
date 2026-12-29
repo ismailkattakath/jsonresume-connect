@@ -86,14 +86,14 @@ jobs:
 
   # gitleaks over all history, through the ONE shared reusable (kattakath/.github gitleaks.yml).
   gitleaks:
-    uses: kattakath/.github/.github/workflows/gitleaks.yml@72ee7b2a4568ec6f409ccdd836cb66edbf96dead # v1.4.0
+    uses: kattakath/.github/.github/workflows/gitleaks.yml@fbaf1a31c8d211f089fbc100c9447403f82e8098 # v1.4.3
 
   # The fleet's ONE flake-check (kattakath/.github nix-flake-check.yml, nix-config ADR-016):
   # treefmt over flake.nix, the devShell's toolchain, and one files:<path> check per
   # generated file plus repo-shape, on both Linux arches. Every event runs it, so gate always
   # expects it.
   flake-check:
-    uses: kattakath/.github/.github/workflows/nix-flake-check.yml@72ee7b2a4568ec6f409ccdd836cb66edbf96dead # v1.4.0
+    uses: kattakath/.github/.github/workflows/nix-flake-check.yml@fbaf1a31c8d211f089fbc100c9447403f82e8098 # v1.4.3
 
   gate:
     name: gate
@@ -108,7 +108,7 @@ jobs:
       # local hook, because Codespaces pushes and squash merges skip every local hook.
       - uses: ismailkattakath/repo-kit/actions/no-ai-trailer@fd47d3925f5d3d8bfd0d8291c369d5cb7c9addc7 # v1.3.0
       - if: ${{ !cancelled() }}
-        uses: kattakath/.github/actions/gate@72ee7b2a4568ec6f409ccdd836cb66edbf96dead # v1.4.0
+        uses: kattakath/.github/actions/gate@fbaf1a31c8d211f089fbc100c9447403f82e8098 # v1.4.3
         with:
           needs: ${{ toJSON(needs) }}
           # Keys are job IDs. A deliberate second copy of each leg's if:; if a copy drifts,
