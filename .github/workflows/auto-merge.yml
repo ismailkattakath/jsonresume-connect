@@ -22,7 +22,7 @@ jobs:
     # a GitHub release and a production deploy. This skip is this repo's one delta from
     # repo-kit's copy; the CI_BOT_CLIENT_ID guard is the kit's (skipped until the App exists).
     if: ${{ vars.CI_BOT_CLIENT_ID != '' && !startsWith(github.head_ref, 'release-please--') }}
-    uses: kattakath/.github/.github/workflows/auto-merge.yml@838bb413555068e6a2bd0c7156b5c73eaa3927b9 # v1.8.1
+    uses: kattakath/.github/.github/workflows/auto-merge.yml@2acf5c6431bff30f49136559c3dc4c6e8e078efa # v1.9.0
     with:
       client-id: ${{ vars.CI_BOT_CLIENT_ID }}
     secrets:
